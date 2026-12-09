@@ -1,0 +1,38 @@
+name: fetch
+
+on:
+  schedule:
+    - cron: '31 16 * * *'
+  workflow_dispatch:  # Only triggered by dispatch (from scheduled-trigger or manually)
+      inputs:
+      date:
+        description: 'date'
+        type: string
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Private Repo
+        env:
+          PAT_GITHUB: ${{ secrets.PAT_GITHUB }}
+        run: |
+          git clone https://x-access-token:${PAT_GITHUB}@github.com/tatamu-fold/bench.git
+          cd bench
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+          
+      - name: Install Dependencies
+        run: |
+          cd bench
+          pip install requests
+
+      - name: Run
+        run: |
+          cd bench
+          python bench.py
+        env:
+          DATE: ${{ inputs.date }}
