@@ -6,7 +6,7 @@ on:
   workflow_dispatch:  # Only triggered by dispatch (from scheduled-trigger or manually)
       inputs:
         date:
-          description: 'date'
+          description: 'DDMMYYYY'
           type: string
 
 jobs:
