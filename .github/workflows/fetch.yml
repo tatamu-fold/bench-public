@@ -5,9 +5,9 @@ on:
     - cron: '31 16 * * *'
   workflow_dispatch:  # Only triggered by dispatch (from scheduled-trigger or manually)
       inputs:
-      date:
-        description: 'date'
-        type: string
+        date:
+          description: 'date'
+          type: string
 
 jobs:
   fetch:
