@@ -1,8 +1,7 @@
 name: fetch
 
 on:
-  schedule:
-    - cron: '31 16 * * *'
+
   workflow_dispatch:  # Only triggered by dispatch (from scheduled-trigger or manually)
       inputs:
         date:
